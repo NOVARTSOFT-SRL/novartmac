@@ -1,0 +1,24 @@
+{
+    "configurations": [
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:Backup2iCloud}",
+            "name": "Debug Backup2iCloud",
+            "target": "Backup2iCloud",
+            "configuration": "debug",
+            "preLaunchTask": "swift: Build Debug Backup2iCloud"
+        },
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:Backup2iCloud}",
+            "name": "Release Backup2iCloud",
+            "target": "Backup2iCloud",
+            "configuration": "release",
+            "preLaunchTask": "swift: Build Release Backup2iCloud"
+        }
+    ]
+}

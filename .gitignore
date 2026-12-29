@@ -1,0 +1,70 @@
+# Swift apps for the Mac, built with SwiftPM, build.sh or Xcode.
+# Only what a build makes again, what belongs to one Mac or user, and what must stay secret.
+
+# Swift Package Manager
+.build/
+.swiftpm/
+Packages/
+# Package.resolved stays in git: it pins the versions an app was built with.
+
+# Xcode
+DerivedData/
+build/
+xcuserdata/
+*.xcuserstate
+*.xccheckout
+*.xcscmblueprint
+*.xcresult
+*.hmap
+*.moved-aside
+
+# Made by build.sh or an archive
+*.app/
+*.appex/
+*.xcarchive/
+*.dSYM/
+*.dSYM.zip
+*.dmg
+*.pkg
+*.ipa
+*.o
+*.d
+*.swiftmodule
+*.swiftdeps
+*.profraw
+*.profdata
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+
+# Editors and tools
+.vscode/*
+!.vscode/settings.json
+!.vscode/launch.json
+!.vscode/tasks.json
+!.vscode/extensions.json
+.idea/
+*.swp
+*~
+.claude/settings.local.json
+
+# Secrets and signing
+.env
+.env.*
+!.env.example
+*.p8
+*.p12
+*.cer
+*.mobileprovision
+*.provisionprofile
+
+# Logs and leftovers
+*.log
+*.tmp
+*.bak
+*.orig

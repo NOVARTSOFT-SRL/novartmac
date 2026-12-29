@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install NovartMac</title>
+<meta name="description" content="Requirements, installation, first backup, updates, removal and common problems.">
+<link rel="icon" href="assets/icon.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="notch">
+  <nav aria-label="Pages">
+    <img src="assets/mark-dark.svg" alt="">
+    <a href="index.html">Overview</a>
+    <a href="install.html" aria-current="page">Install</a>
+    <a href="features.html">Features</a>
+    <a href="how-it-works.html">How it works</a>
+    <a href="development.html">Development</a>
+  </nav>
+</header>
+<div class="page">
+  <nav class="toc" aria-label="On this page">
+    <ul>
+      <li><a href="#requirements">Requirements</a></li>
+      <li><a href="#install">Install</a></li>
+      <li><a href="#permissions">Permissions</a></li>
+      <li><a href="#first-backup">Set up the first backup</a></li>
+      <li><a href="#update">Update</a></li>
+      <li><a href="#remove">Remove</a></li>
+      <li><a href="#problems">Common problems</a></li>
+    </ul>
+  </nav>
+  <main id="content">
+<h1>Install NovartMac</h1>
+  <p class="lead">Take the ready-made app from the repository, or build it yourself in one command.</p>
+
+  <h2 id="requirements">Requirements</h2>
+  <div class="scroll"><table>
+    <tbody>
+      <tr><td>macOS</td><td>14 or newer. Volume and output for each app need 14.2.</td></tr>
+      <tr><td>Mac</td><td>Apple silicon for the ready-made app. Intel is not tested.</td></tr>
+      <tr><td>Display</td><td>With a notch for the Dynamic Island, the clipboard history and the notifications. Without one you still have the menu bar icon and the settings window, which also has your notes and next meetings.</td></tr>
+      <tr><td>iCloud Drive</td><td>Turned on, if you want backups.</td></tr>
+      <tr><td>To build it</td><td>Xcode 16.3 or newer.</td></tr>
+      <tr><td>Optional</td><td>Docker, Homebrew and Claude Code. Their features stay empty without them.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="install">Install</h2>
+  <ol class="steps">
+    <li>Get the repository.
+<pre><code>git clone https://github.com/NOVARTSOFT-SRL/novartmac.git
+cd novartmac</code></pre></li>
+    <li>Use the <code>NovartMac.app</code> that is already in the folder, or build a new one:
+<pre><code>./build.sh</code></pre>
+    The script replaces <code>NovartMac.app</code> in this folder. It does not install or open it.</li>
+    <li>In the Finder, drag <code>NovartMac.app</code> to <strong>Applications</strong>.</li>
+    <li>Open it. The first time, the settings window opens by itself.</li>
+    <li>To start it with your Mac, turn on <strong>Open at login</strong> in <strong>Settings › Schedule</strong>. That page is hidden while the Backup feature is off.</li>
+  </ol>
+
+  <h2 id="permissions">Permissions</h2>
+  <p>NovartMac asks for a permission only when a feature needs it. It never needs Accessibility access.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Permission</th><th>Needed for</th><th>When</th></tr></thead>
+    <tbody>
+      <tr><td>Paste from Other Apps</td><td>Clipboard history, on macOS 15.4 or newer</td><td>When you press <strong>Allow Access…</strong> in the Clipboard tab. If macOS still blocks it, set NovartMac to <strong>Allow</strong> in System Settings.</td></tr>
+      <tr><td>System Audio Recording</td><td>Volume, mute and output for each app</td><td>When you press <strong>Allow…</strong> in the Audio tab. Nothing is recorded.</td></tr>
+      <tr><td>Calendars</td><td>Your next meetings</td><td>When you press <strong>Allow Access…</strong> in the Calendar tab. macOS calls it Full Access, but NovartMac only reads.</td></tr>
+      <tr><td>Administrator password</td><td>Low Power Mode on or off</td><td>Each time you press the leaf on the Home tab. macOS asks for it in its own window, and NovartMac never sees it.</td></tr>
+      <tr><td>Files and folders</td><td>Backup</td><td>macOS may ask when a folder is read for the first time, for example Documents.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="first-backup">Set up the first backup</h2>
+  <ol class="steps">
+    <li>Open <strong>Settings › Folders</strong> and drag a folder there, or click <strong>Add Folder…</strong> and choose one.</li>
+    <li>Click <strong>Preview…</strong> to see what will be copied, excluded and deleted. Nothing is copied yet.</li>
+    <li>Look at the <strong>Excluded</strong> tab, and add your own rules in <strong>Settings › Exclusions</strong> if something is missing.</li>
+    <li>Click <strong>Back Up Now</strong>. The copy goes to <code>iCloud Drive/Mac Backup/</code> and the name of your folder.</li>
+    <li>For a daily backup, open <strong>Settings › Schedule</strong> and turn on <strong>Back up automatically every day</strong>. It is off at first.</li>
+  </ol>
+  <div class="warn">
+    <p><strong>Know this before you rely on it.</strong></p>
+    <ul>
+      <li>The backup is a mirror, not a history. What you delete on the Mac is deleted from the backup the next time it runs.</li>
+      <li><code>.git</code> folders are never copied, so push your repositories somewhere else.</li>
+      <li><code>.env</code> files and other secrets are copied to iCloud unless you exclude them.</li>
+    </ul>
+  </div>
+
+  <h2 id="update">Update</h2>
+  <ol class="steps">
+    <li>Get the new version. If you built the app here before, undo that first, or Git refuses to pull:
+<pre><code>git checkout -- NovartMac.app
+git pull</code></pre></li>
+    <li>Run <code>./build.sh</code> if you prefer your own build.</li>
+    <li>Quit NovartMac from its menu.</li>
+    <li>Drag the new app to <strong>Applications</strong>, choose <strong>Replace</strong>, and open it.</li>
+  </ol>
+  <p>Your settings, notes and permissions are kept.</p>
+
+  <h2 id="remove">Remove</h2>
+  <ol class="steps">
+    <li>Turn off <strong>Open at login</strong> in <strong>Settings › Schedule</strong>, then quit NovartMac.</li>
+    <li>Move the app from Applications to the Trash.</li>
+    <li>To delete its settings and <strong>your notes</strong> too, run:
+<pre><code>rm -r ~/Library/Application\ Support/Backup2iCloud
+defaults delete local.backup2icloud</code></pre></li>
+  </ol>
+  <p>Your backups stay in iCloud Drive. Delete <code>Mac Backup</code> there if you no longer want them.</p>
+
+  <h2 id="problems">Common problems</h2>
+  <h3>macOS says the app can’t be opened</h3>
+  <p>The app is signed locally but not notarized by Apple, so macOS blocks it when it was downloaded with a browser. Open <strong>System Settings › Privacy &amp; Security</strong> and click <strong>Open Anyway</strong>. A copy from <code>git clone</code> or <code>./build.sh</code> is not affected.</p>
+  <h3>The build stops with an error about the SDK or <code>accessBehavior</code></h3>
+  <p>The Xcode in use is too old. Install Xcode 16.3 or newer, then select it with <code>sudo xcode-select -s /Applications/Xcode.app</code>.</p>
+  <h3>Nothing appears around the notch</h3>
+  <p>Check that <strong>Show Dynamic Island</strong> is on in <strong>Settings › Appearance</strong>. When nothing is active the notch looks normal; turn on <strong>Always show Dynamic Island</strong> to change that. It works only on a display with a notch, not on an external one.</p>
+  <h3>The notch opens when you only pass by</h3>
+  <p>Turn on <strong>Open only with a click</strong> in <strong>Settings › Appearance</strong>. Another click on the notch closes it.</p>
+  <h3>A meeting is missing</h3>
+  <p>Look in <strong>Settings › Calendar</strong>: NovartMac needs access, and the calendar has to be on. If the whole account is missing, add it in <strong>System Settings › Internet Accounts</strong>. All-day events and meetings you declined are never shown.</p>
+  <h3>“Back Up Now” is gray</h3>
+  <p>No folder is ready. Each one needs an approved preview first, and again after you change where it backs up to.</p>
+  <h3>The backup says many files would be deleted</h3>
+  <p>It stops when at least 50 files, and more than a tenth of the backup, would be deleted. Open the preview, check the <strong>To Delete</strong> tab, and confirm if it is right.</p>
+  <h3>A shortcut does nothing</h3>
+  <p>Look at <strong>Settings › Shortcuts</strong>. If macOS refused it, probably because another app uses it, the page says so and you can type a new one.</p>
+  <h3>An app ignores its audio rule</h3>
+  <p>Apps with sound settings of their own, like Zoom, follow a rule only when <strong>Same as System</strong> is chosen there. If you have just given the permission in System Settings, press <strong>Reopen</strong> in the Audio tab.</p>
+  <h3>Claude Usage is empty</h3>
+  <p>Claude Code has to be installed and signed in with your Claude plan. The copy inside the VS Code, Cursor or Windsurf extension also works.</p>
+  <p class="next">Next: <a href="features.html">what each feature does</a></p>
+  </main>
+</div>
+<footer>NovartMac 1.21. Created by <a href="https://novartsoft.com">NOVARTSOFT SRL</a>.</footer>
+</body>
+</html>

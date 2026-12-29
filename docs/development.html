@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NovartMac development</title>
+<meta name="description" content="Code layout, building, testing, releasing and publishing these pages.">
+<link rel="icon" href="assets/icon.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="notch">
+  <nav aria-label="Pages">
+    <img src="assets/mark-dark.svg" alt="">
+    <a href="index.html">Overview</a>
+    <a href="install.html">Install</a>
+    <a href="features.html">Features</a>
+    <a href="how-it-works.html">How it works</a>
+    <a href="development.html" aria-current="page">Development</a>
+  </nav>
+</header>
+<div class="page">
+  <nav class="toc" aria-label="On this page">
+    <ul>
+      <li><a href="#layout">Code layout</a></li>
+      <li><a href="#build">Build and test</a></li>
+      <li><a href="#trial">Try a build without touching your data</a></li>
+      <li><a href="#release">Release a version</a></li>
+      <li><a href="#pages">Publish these pages</a></li>
+    </ul>
+  </nav>
+  <main id="content">
+<h1>Development</h1>
+  <p class="lead">NovartMac is a Swift package without outside dependencies. The interface is SwiftUI and AppKit.</p>
+
+  <h2 id="layout">Code layout</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Path</th><th>Contents</th></tr></thead>
+    <tbody>
+      <tr><td class="key"><code>Sources/SyncEngine</code></td><td>Decisions without interface: backup, rules, schedule, battery, Docker, audio, notes, meetings, notices. This is what the tests cover.</td></tr>
+      <tr><td class="key"><code>Sources/AppSound</code></td><td>The C code that moves the sound of apps in real time.</td></tr>
+      <tr><td class="key"><code>Sources/Backup2iCloud</code></td><td>The app itself: menu bar, notch, settings and the monitors that read the Mac.</td></tr>
+      <tr><td class="key"><code>Tests/SyncEngineTests</code></td><td>Tests for the first two.</td></tr>
+      <tr><td class="key"><code>Resources</code></td><td>App icon and brand images.</td></tr>
+      <tr><td class="key"><code>Tools/make-icon.swift</code></td><td>Draws the app icon again: <code>swift Tools/make-icon.swift</code></td></tr>
+      <tr><td class="key"><code>build.sh</code></td><td>Builds, packs and signs <code>NovartMac.app</code>.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Where to start reading</h3>
+  <div class="scroll"><table>
+    <tbody>
+      <tr><td class="key"><code>AppDelegate.swift</code></td><td>Creates every part and starts or stops it to match the settings</td></tr>
+      <tr><td class="key"><code>Features.swift</code></td><td>The list of features and their switches</td></tr>
+      <tr><td class="key"><code>Island.swift</code></td><td>The window around the notch, its tabs and its signs</td></tr>
+      <tr><td class="key"><code>Style.swift</code></td><td>The rings, bars and graphs of the Home tab</td></tr>
+      <tr><td class="key"><code>Views.swift</code></td><td>The settings window</td></tr>
+      <tr><td class="key"><code>Notifications.swift</code></td><td>Every message under the notch</td></tr>
+      <tr><td class="key"><code>Sync.swift</code></td><td>Planning and running a backup</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="build">Build and test</h2>
+<pre><code>swift test      # the tests; needs Xcode, not only the Command Line Tools
+./build.sh      # release build of NovartMac.app in this folder</code></pre>
+  <p>The app is signed without a certificate. The script gives it a fixed identifier, so macOS keeps the permissions you gave to an earlier build.</p>
+
+  <h3>Preview a backup in Terminal</h3>
+  <p>This uses the standard exclusions, not yours, and writes nothing:</p>
+<pre><code>NovartMac.app/Contents/MacOS/NovartMac --preview ~/Projects</code></pre>
+
+  <h2 id="trial">Try a build without touching your data</h2>
+  <p>These environment variables point the app to other places. Quit the installed app first, because both would use the same shortcuts. Calendars, sound and sleep are still the real ones of your Mac.</p>
+<pre><code>mkdir -p /tmp/novartmac/state /tmp/novartmac/cloud
+B2I_STATE=/tmp/novartmac/state \
+B2I_CLOUD=/tmp/novartmac/cloud \
+B2I_PASTEBOARD=trial \
+  NovartMac.app/Contents/MacOS/NovartMac</code></pre>
+  <div class="scroll"><table>
+    <thead><tr><th>Variable</th><th>Replaces</th></tr></thead>
+    <tbody>
+      <tr><td class="key"><code>B2I_STATE</code></td><td>The settings folder</td></tr>
+      <tr><td class="key"><code>B2I_CLOUD</code></td><td>iCloud Drive. The folder has to exist</td></tr>
+      <tr><td class="key"><code>B2I_PASTEBOARD</code></td><td>The clipboard, with a separate one of this name</td></tr>
+      <tr><td class="key"><code>B2I_TOOLS</code></td><td>The folder with <code>docker</code> and <code>brew</code>, for example with your own scripts</td></tr>
+      <tr><td class="key"><code>B2I_CLAUDE</code></td><td>The path of <code>.claude.json</code></td></tr>
+      <tr><td class="key"><code>B2I_OPEN</code></td><td>Nothing. With any value, the settings window opens at launch</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="release">Release a version</h2>
+  <ol class="steps">
+    <li>In <code>build.sh</code>, raise <code>CFBundleShortVersionString</code> and <code>CFBundleVersion</code>.</li>
+    <li>Run <code>swift test</code>, then <code>./build.sh</code>.</li>
+    <li>Commit the changes together with <code>NovartMac.app</code>. The app is kept in Git on purpose, so others can install without building, even though <code>.gitignore</code> lists <code>*.app/</code>. Add it with <code>git add -f NovartMac.app</code>: without <code>-f</code>, Git skips new files inside the app, and macOS then finds its signature broken.</li>
+    <li>Update the version at the bottom of these pages, and anything in them that changed.</li>
+  </ol>
+
+  <h3>Names that must not change</h3>
+  <p>The identifier <code>local.backup2icloud</code>, the settings folder <code>Backup2iCloud</code> and the file <code>.backup2icloud</code> come from the app’s first name. Changing them would lose permissions and settings, or make the app refuse existing backups.</p>
+
+  <h2 id="pages">Publish these pages</h2>
+  <p>The pages are plain HTML in <code>docs/</code>, with one stylesheet and no build step. They also work without a server: open <code>docs/index.html</code>.</p>
+  <p>GitHub Pages publishes them at <a href="https://novartsoft-srl.github.io/novartmac/">novartsoft-srl.github.io/novartmac</a> after each push to <code>main</code>. In <strong>Settings › Pages</strong> of the repository, the source is <strong>Deploy from a branch</strong>, with <code>main</code> and <code>/docs</code>. With <code>/ (root)</code> the site would show the README instead.</p>
+  </main>
+</div>
+<footer>NovartMac 1.21. Created by <a href="https://novartsoft.com">NOVARTSOFT SRL</a>.</footer>
+</body>
+</html>

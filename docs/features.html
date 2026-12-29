@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NovartMac features</title>
+<meta name="description" content="Every feature of NovartMac, its settings, notifications and shortcuts.">
+<link rel="icon" href="assets/icon.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="notch">
+  <nav aria-label="Pages">
+    <img src="assets/mark-dark.svg" alt="">
+    <a href="index.html">Overview</a>
+    <a href="install.html">Install</a>
+    <a href="features.html" aria-current="page">Features</a>
+    <a href="how-it-works.html">How it works</a>
+    <a href="development.html">Development</a>
+  </nav>
+</header>
+<div class="page">
+  <nav class="toc" aria-label="On this page">
+    <ul>
+      <li><a href="#backup">Backup</a></li>
+      <li><a href="#awake">Keep Awake</a></li>
+      <li><a href="#battery">Battery &amp; Power</a></li>
+      <li><a href="#dev">Dev Services</a></li>
+      <li><a href="#audio">Audio Router</a></li>
+      <li><a href="#system">System Usage and Temperature</a></li>
+      <li><a href="#claude">Claude Usage</a></li>
+      <li><a href="#clipboard">Clipboard History</a></li>
+      <li><a href="#notes">Notes</a></li>
+      <li><a href="#calendar">Calendar</a></li>
+      <li><a href="#notifications">Notifications</a></li>
+      <li><a href="#shortcuts">Shortcuts</a></li>
+    </ul>
+  </nav>
+  <main id="content">
+<h1>Features</h1>
+  <p class="lead">Each feature has a switch in Settings › Features. One that is off does no work and disappears from the menu, the notch and the settings. Its own settings are kept.</p>
+
+  <h2 id="backup">Backup</h2>
+  <p>Mirrors folders from your Mac to iCloud Drive. Only new and changed files are copied. <a href="how-it-works.html#backup">How a backup runs</a> has the details.</p>
+  <ul>
+    <li><strong>Folders</strong>: add, pause or remove folders, change where each one backs up to, and preview a backup.</li>
+    <li><strong>Schedule</strong>: one time a day for all folders. If the Mac is off or asleep then, the backup runs the next time the app is running.</li>
+    <li><strong>Exclusions</strong>: rules for all folders. Each folder can have its own as well.</li>
+  </ul>
+  <h3 id="rules">Exclusion rules</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>Rule</th><th>Excludes</th></tr></thead>
+    <tbody>
+      <tr><td class="key"><code>node_modules/</code></td><td>Folders with this name, anywhere</td></tr>
+      <tr><td class="key"><code>*.mp4</code></td><td>Files of this type, anywhere</td></tr>
+      <tr><td class="key"><code>.env</code></td><td>Files and folders with exactly this name, anywhere</td></tr>
+      <tr><td class="key"><code>/plex/media</code></td><td>One exact path inside the folder</td></tr>
+      <tr><td class="key"><code>!important.log</code></td><td>Nothing: it keeps an item that an earlier rule excludes</td></tr>
+    </tbody>
+  </table></div>
+  <p>The last rule that matches wins, and the rules of a folder come after the ones for all folders. These are excluded from the start, and you can remove them: <code>node_modules/</code>, <code>.next/</code>, <code>.nuxt/</code>, <code>.output/</code>, <code>.turbo/</code>, <code>.cache/</code>, <code>.venv/</code>, <code>venv/</code>, <code>__pycache__/</code>, <code>.gradle/</code>, <code>DerivedData/</code>, <code>Pods/</code>, <code>.build/</code>, <code>.swiftpm/</code>, <code>NovartMac.app/</code> and <code>.DS_Store</code>. <code>.git</code> is always excluded.</p>
+  <p>Two switches do more: <strong>Exclude Docker data</strong>, on at first, leaves out databases and volumes written by containers. <strong>Exclude large files</strong>, off at first, leaves out files above a size you choose.</p>
+
+  <h2 id="awake">Keep Awake</h2>
+  <p>Stops the Mac from going to sleep: for 1, 2, 4 or 8 hours, for any time you type, or until you turn it off.</p>
+  <ul>
+    <li><strong>Stay awake with the lid closed</strong> keeps apps running in a closed MacBook. Don’t put it in a bag like this. It turns off by itself if macOS reports a high temperature.</li>
+    <li><strong>Keep the display on</strong> also stops the screen from turning off.</li>
+    <li><strong>Turn off when the battery is low</strong> ends it at 20%, or another level, while on battery. It is on at first.</li>
+  </ul>
+  <p>Five minutes before the time is up, a message offers one more hour.</p>
+
+  <h2 id="battery">Battery &amp; Power</h2>
+  <p>Shows how many watts really go into the battery, not only what the adapter promises. It says whether the Mac charges fast, normally or slowly, or whether the charger is too weak. You also see time left, maximum capacity, charge cycles and the apps that use the most energy.</p>
+  <p>The alert <strong>when an app drains the battery</strong> appears after about 3 minutes above 3 W, only on battery. You can change the limit to 2, 5 or 8 W.</p>
+  <p><strong>Low Power Mode</strong> turns the battery yellow. The leaf on the Home tab turns it on or off, only for the battery or only for the charger, whichever is in use. macOS asks for an administrator password each time.</p>
+
+  <h2 id="dev">Dev Services</h2>
+  <p>Finds your Docker Compose projects, single containers and Homebrew services, and gives each a switch. It works with Docker Desktop and other Docker installations such as OrbStack; the switch for Docker itself needs Docker Desktop.</p>
+  <ul>
+    <li>Start, stop or restart a container, or open its log in Terminal.</li>
+    <li>Click an address to open it in the browser. Addresses come from Traefik labels, or from the port on this Mac.</li>
+    <li><strong>Stop Dev Services</strong> stops everything with one click, and can also quit Docker Desktop to free its memory. <strong>Start Again</strong> starts exactly what was running.</li>
+    <li>Type to search by name, project, address or port. Press <kbd>↩</kbd> to open the first address found.</li>
+  </ul>
+  <p>The Home tab lists the containers that are running. Choose which ones in <strong>Settings › Dev Services › Show on Home</strong>; this never stops them.</p>
+  <p>Containers and their data are never deleted. A Homebrew service that you turn on also starts at login until you turn it off.</p>
+
+  <h2 id="audio">Audio Router</h2>
+  <p>In the Audio tab you choose the output and microphone of the Mac, and set volume, mute and output for each app right on its row. Click the name of an app to open its full rule, including a microphone.</p>
+  <ul>
+    <li><strong>Output, volume and mute</strong> reach only that app. This needs macOS 14.2 and the System Audio Recording permission.</li>
+    <li><strong>The microphone</strong> is one for the whole Mac. While an app with a microphone rule listens, every app uses that one. Five seconds after it stops, the earlier one comes back.</li>
+    <li><strong>Bluetooth headphones</strong> play in call quality while an app uses their microphone. NovartMac tells you and offers another microphone.</li>
+  </ul>
+  <p>On macOS 14.0 and 14.1, a rule changes the output and volume of the whole Mac while its app uses sound.</p>
+
+  <h2 id="system">System Usage and Temperature</h2>
+  <p>Processor, graphics, memory, swap, storage and network. The Home tab has graphs of the last three minutes, and <strong>Settings › System</strong> has larger ones of the last two.</p>
+  <ul>
+    <li><strong>Temperature</strong> is the hottest point of the processor, in the unit chosen in System Settings. It turns orange from 80 °C and red from 95 °C.</li>
+    <li><strong>Fan speed</strong> is on the Home tab, together with the temperature it answers to. “Off” is normal: a cool Mac stops its fan. With two fans you see the faster one, and a Mac without fans doesn’t show this.</li>
+  </ul>
+  <h3>What uses the memory</h3>
+  <p>Click <strong>RAM</strong> or <strong>Swap</strong> on the Home tab to see your apps, the largest first. The list is also in <strong>Settings › System</strong>. Each app is counted together with everything it started, and with the memory that was moved to the storage.</p>
+  <p><strong>Quit</strong> asks once more and says what else would end, such as running containers or programs started in a terminal. An app with unsaved changes can still ask you to save them. Nothing is ever forced to quit. Parts of macOS, such as the Finder, have no button.</p>
+
+  <h2 id="claude">Claude Usage</h2>
+  <p>Shows how much of your Claude session and week you have used, and when each limit resets. On the Home tab, the white mark on each bar is the time that has passed. If the bar is past the mark, at this rate you reach the limit before it resets.</p>
+  <p>The numbers come from Claude Code on your Mac and cost no tokens.</p>
+
+  <h2 id="clipboard">Clipboard History</h2>
+  <p>Keeps the last 20 things you copied: text, links, colors, pictures and files. Click one to copy it again. You can keep 10, 50 or 100 instead in <strong>Settings › Appearance</strong>. What is on the clipboard now is also on the Home tab.</p>
+  <p>The history stays in memory and is erased when you quit. Items that password managers mark as private are skipped. This feature needs a display with a notch.</p>
+
+  <h2 id="notes">Notes</h2>
+  <p>For writing something down without leaving the app you are in. Press <span class="keys"><kbd>⌃</kbd> <kbd>⌥</kbd> <kbd>⌘</kbd> <kbd>Space</kbd></span>, type, and press <kbd>↩</kbd>. The note is saved, the notch closes and you continue where you were.</p>
+  <ul>
+    <li><kbd>⇧</kbd> <kbd>↩</kbd> starts a new line. <kbd>esc</kbd> closes the notch and keeps your text for the next time.</li>
+    <li>In the Notes tab, click a note to copy it, or click its circle to mark it as done.</li>
+    <li>Point to a note to pin, edit or delete it. You can undo a deletion for 10 seconds.</li>
+    <li>Pinned notes are also on the Home tab.</li>
+  </ul>
+  <p>Notes stay in a file on this Mac and are not synced. The file is not encrypted, so don’t keep passwords in it. On a display without a notch, the shortcut opens <strong>Settings › Notes</strong>.</p>
+
+  <h2 id="calendar">Calendar</h2>
+  <p>Shows your meetings of the next seven days from every account on this Mac, such as iCloud, Google and Exchange. NovartMac only reads them. Click a meeting to open it in Calendar.</p>
+  <ul>
+    <li><strong>Join</strong> opens the call. The button appears for Zoom, Google Meet, Teams, Webex, FaceTime, Slack and other known services, and never for another link, because anyone can send you an invitation.</li>
+    <li><strong>Before a meeting</strong>, a sign beside the notch counts the last 15 minutes. A message appears 5 minutes before and when the meeting starts.</li>
+    <li><strong>In Settings › Calendar</strong> you choose which calendars count, and whether the first message comes 1, 2, 5, 10 or 15 minutes before.</li>
+  </ul>
+  <p>All-day events and meetings you declined are left out. A meeting that is in several calendars appears once.</p>
+
+  <h2 id="notifications">Notifications</h2>
+  <p>Messages appear under the notch, not in Notification Center. Point to one to keep it and see its buttons, or click it to open its tab. Each kind has a switch and a preview in <strong>Settings › Notifications</strong>.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Message</th><th>When it appears</th></tr></thead>
+    <tbody>
+      <tr><td>Copied</td><td>After each copy, with a button that fits, such as Open for a link</td></tr>
+      <tr><td>Meetings</td><td>Shortly before a meeting and when it starts, with a button to join</td></tr>
+      <tr><td>Docker</td><td>A container stopped on its own, keeps restarting or isn’t healthy</td></tr>
+      <tr><td>Backup</td><td>A backup finished or failed</td></tr>
+      <tr><td>Claude Limits</td><td>At 80% and 95% of a limit, and when it resets</td></tr>
+      <tr><td>Keep Awake</td><td>Five minutes before it ends, or when it turns itself off</td></tr>
+      <tr><td>Battery</td><td>Charger connected or removed, 20%, 10% and fully charged</td></tr>
+      <tr><td>Heat and Load</td><td>Three minutes at 95 °C or fully busy, with the app that uses the most energy</td></tr>
+      <tr><td>Audio Router</td><td>A rule changed something for the whole Mac, a device of a rule isn’t connected, or Bluetooth went to call quality</td></tr>
+      <tr><td>Sound Output</td><td>The sound moved to other headphones or speakers</td></tr>
+      <tr><td>Storage</td><td>Once, when less than 10% is free</td></tr>
+    </tbody>
+  </table></div>
+  <p>Backup errors, container problems and a very low battery stay until they are solved or you close them. In full screen, only problems and answers to something you just did appear. Other messages, also those about meetings, wait on the Home tab.</p>
+
+  <h2 id="shortcuts">Shortcuts</h2>
+  <p>Hold <span class="keys"><kbd>⌃</kbd> <kbd>⌥</kbd> <kbd>⌘</kbd></span> and press one of these. They work in every app. If you hold the three keys for a moment, a list shows what each shortcut does; you can turn it off in <strong>Settings › Shortcuts</strong>.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>Key</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td><kbd>K</kbd></td><td>Turns Keep Awake on or off</td></tr>
+      <tr><td><kbd>Space</kbd></td><td>Writes a note. Press <kbd>↩</kbd> to save it</td></tr>
+      <tr><td><kbd>V</kbd></td><td>Opens the clipboard history. Choose with <kbd>↑</kbd> <kbd>↓</kbd> and press <kbd>↩</kbd> to copy</td></tr>
+      <tr><td><kbd>J</kbd></td><td>Joins the call that is going on or starts within 15 minutes. Otherwise opens the list of meetings</td></tr>
+      <tr><td><kbd>B</kbd></td><td>Starts a backup, or opens the Backup tab if no folder is ready</td></tr>
+      <tr><td><kbd>D</kbd></td><td>Opens Dev Services. Type to search</td></tr>
+      <tr><td><kbd>A</kbd></td><td>Opens the Audio Router</td></tr>
+      <tr><td><kbd>P</kbd></td><td>Opens Battery</td></tr>
+      <tr><td><kbd>N</kbd></td><td>Opens the notch. <kbd>←</kbd> <kbd>→</kbd> change tabs and <kbd>esc</kbd> closes it</td></tr>
+      <tr><td><kbd>,</kbd></td><td>Opens the settings</td></tr>
+    </tbody>
+  </table></div>
+  <p>To change one, click it in <strong>Settings › Shortcuts</strong> and type the new one. Press <kbd>⌫</kbd> to remove it.</p>
+  <p class="next">Next: <a href="how-it-works.html">how it works inside</a></p>
+  </main>
+</div>
+<footer>NovartMac 1.21. Created by <a href="https://novartsoft.com">NOVARTSOFT SRL</a>.</footer>
+</body>
+</html>

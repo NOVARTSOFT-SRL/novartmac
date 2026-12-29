@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How NovartMac works</title>
+<meta name="description" content="How backups run, how often things are read, what is saved and what leaves the Mac.">
+<link rel="icon" href="assets/icon.png">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="notch">
+  <nav aria-label="Pages">
+    <img src="assets/mark-dark.svg" alt="">
+    <a href="index.html">Overview</a>
+    <a href="install.html">Install</a>
+    <a href="features.html">Features</a>
+    <a href="how-it-works.html" aria-current="page">How it works</a>
+    <a href="development.html">Development</a>
+  </nav>
+</header>
+<div class="page">
+  <nav class="toc" aria-label="On this page">
+    <ul>
+      <li><a href="#backup">How a backup runs</a></li>
+      <li><a href="#sources">Where the numbers come from</a></li>
+      <li><a href="#timing">How often it reads things</a></li>
+      <li><a href="#files">What it saves</a></li>
+      <li><a href="#privacy">What leaves your Mac</a></li>
+    </ul>
+  </nav>
+  <main id="content">
+<h1>How it works</h1>
+  <p class="lead">What happens during a backup, how often the app reads things, and which data it keeps.</p>
+
+  <h2 id="backup">How a backup runs</h2>
+  <ol class="steps">
+    <li><strong>Read.</strong> The app lists your folder and applies the exclusion rules. With Docker data excluded, it also reads Compose files to find folders that containers write to.</li>
+    <li><strong>Compare.</strong> A file counts as changed when its size or date differs from the copy. The app keeps its own list of copied files, because iCloud can change the date of a copy.</li>
+    <li><strong>Delete.</strong> What no longer exists on the Mac, or is now excluded, is removed from the backup.</li>
+    <li><strong>Copy.</strong> Each file is first copied to a temporary place and then moved over the old one, so the backup never holds half a file.</li>
+    <li><strong>Upload.</strong> macOS uploads iCloud Drive in its own time. “Backup Finished” means the files are in iCloud Drive on this Mac, not that the upload is done.</li>
+  </ol>
+  <p>If you stop a backup, the next one continues where it left off. After an error, the daily backup tries again at most once an hour. The Mac doesn’t go to sleep by itself while files are copied.</p>
+
+  <h3>What protects the backup</h3>
+  <ul>
+    <li>Nothing is copied for a new folder, or a new location, until you approve its preview.</li>
+    <li>If at least 50 files and more than a tenth of the backup would be deleted, it stops and asks you to confirm in the preview.</li>
+    <li>If your folder is empty, for example because a disk isn’t connected, the backup isn’t changed.</li>
+    <li>If a file or folder can’t be read, its copy is kept.</li>
+    <li>It never writes to a folder in iCloud Drive that already has contents and wasn’t made by this app. It recognizes its own by a small file named <code>.backup2icloud</code>, so don’t delete that.</li>
+  </ul>
+
+  <h3>Getting files back</h3>
+  <p>The backup is made of normal files. Open <code>iCloud Drive/Mac Backup</code> in the Finder and copy what you need. Exclusions such as <code>node_modules</code> have to be installed again, and <code>.git</code> has to come from your Git server.</p>
+
+  <h2 id="sources">Where the numbers come from</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>Feature</th><th>Source</th></tr></thead>
+    <tbody>
+      <tr><td>Keep Awake</td><td>The power management of macOS. When the app quits, normal sleep comes back. If it crashes in lid-closed mode, open it once to reset that.</td></tr>
+      <tr><td>Battery</td><td>The battery driver of macOS, which updates its numbers about once a minute. Health is the same value as in System Settings.</td></tr>
+      <tr><td>Temperature and fan</td><td>Sensors inside the processor, and the chip that controls the fans. Apple has no public way to read them, so a future macOS may take this away. Then these readings disappear and the rest keeps working. NovartMac never changes the speed of a fan.</td></tr>
+      <tr><td>Dev Services</td><td>The official <code>docker</code> and <code>brew</code> commands on your Mac.</td></tr>
+      <tr><td>Audio Router</td><td>Core Audio. Only an app whose volume or output differs from the Mac’s passes through NovartMac. When NovartMac quits, every app plays as usual.</td></tr>
+      <tr><td>Claude Usage</td><td>The usage that Claude Code saved in <code>~/.claude.json</code>. If that is old, the app runs its <code>/usage</code> command. NovartMac never handles your account or password.</td></tr>
+      <tr><td>Calendar</td><td>The calendars of macOS, with all accounts added in System Settings. NovartMac never changes them.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2 id="timing">How often it reads things</h2>
+  <p>Most readings happen only while you can see them.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>What</th><th>While visible</th><th>In the background</th></tr></thead>
+    <tbody>
+      <tr><td>System usage, temperature, fan</td><td>Every 2 seconds</td><td>Every 5 seconds for the numbers beside the notch. Every 30 seconds for Heat and Load messages</td></tr>
+      <tr><td>Memory of each app</td><td>Every 2 seconds, while the list is open</td><td>Never</td></tr>
+      <tr><td>Battery</td><td>Every 4 seconds</td><td>Every 15 seconds. Energy of apps once a minute</td></tr>
+      <tr><td>Docker</td><td>Every 5 seconds</td><td>Listens for events while a container runs. Otherwise looks every 2 minutes</td></tr>
+      <tr><td>Homebrew</td><td>Every 30 seconds</td><td>Never</td></tr>
+      <tr><td>Claude usage</td><td>At most every 5 minutes</td><td>Every 15 minutes, or 8 near a limit, and only while you use Claude Code</td></tr>
+      <tr><td>Clipboard</td><td colspan="2">Checks twice a second whether something new was copied</td></tr>
+      <tr><td>Calendar</td><td colspan="2">When a calendar changes, when the Mac wakes and at midnight</td></tr>
+      <tr><td>Shortcut list</td><td colspan="2">Checks four times a second whether <span class="keys"><kbd>⌃</kbd> <kbd>⌥</kbd> <kbd>⌘</kbd></span> are held. It never sees what you type</td></tr>
+      <tr><td>Sound</td><td colspan="2">Never on a timer. macOS reports each change</td></tr>
+      <tr><td>Backup time</td><td colspan="2">Once a minute</td></tr>
+      <tr><td>Free storage</td><td colspan="2">Every 30 minutes</td></tr>
+    </tbody>
+  </table></div>
+  <p>Background readings stop when you turn off the feature or its notification.</p>
+
+  <h2 id="files">What it saves</h2>
+  <p>Everything is in <code>~/Library/Application Support/Backup2iCloud</code>. Backup2iCloud was the app’s first name; the folder kept it so that settings survived the change.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>File</th><th>Contents</th></tr></thead>
+    <tbody>
+      <tr><td class="key"><code>config.json</code></td><td>Folders, exclusions and schedule</td></tr>
+      <tr><td class="key"><code>manifest-….json</code></td><td>Size and date of the files copied, one list for each folder</td></tr>
+      <tr><td class="key"><code>appearance.json</code></td><td>Which features, signs and notifications are on, and which calendars are left out</td></tr>
+      <tr><td class="key"><code>notes.json</code></td><td>Your notes, and the text you have not saved yet. Only your user account can open it</td></tr>
+      <tr><td class="key"><code>shortcuts.json</code></td><td>Shortcuts you changed</td></tr>
+      <tr><td class="key"><code>awake.json</code></td><td>Keep Awake settings</td></tr>
+      <tr><td class="key"><code>services.json</code></td><td>The last known containers, and what to start again</td></tr>
+      <tr><td class="key"><code>audio.json</code></td><td>Audio rules and the devices seen so far</td></tr>
+    </tbody>
+  </table></div>
+  <p>A few small values are in the preferences of <code>local.backup2icloud</code>.</p>
+
+  <h2 id="privacy">What leaves your Mac</h2>
+  <p>NovartMac has no network code, no analytics and no account. Data leaves the Mac only through other software:</p>
+  <ul>
+    <li><strong>iCloud Drive</strong> uploads the files you back up.</li>
+    <li><strong>Claude Code</strong> asks Anthropic for your usage when NovartMac runs <code>/usage</code>.</li>
+    <li><strong>Docker and Homebrew</strong> do what they normally do when you switch a service.</li>
+    <li><strong>Join</strong> opens the address of a call in your browser or in the app of that service.</li>
+  </ul>
+  <p>Notes stay in their file on this Mac. The clipboard history and your meetings are never written to disk. App sound is never recorded or saved. Of your Claude conversations, only the dates of the files are read, to know whether you are using Claude now.</p>
+  <p class="next">Next: <a href="development.html">build and change the app</a></p>
+  </main>
+</div>
+<footer>NovartMac 1.21. Created by <a href="https://novartsoft.com">NOVARTSOFT SRL</a>.</footer>
+</body>
+</html>
