@@ -44,6 +44,7 @@
       <tr><td class="key"><code>Tests/SyncEngineTests</code></td><td>Tests for the first two.</td></tr>
       <tr><td class="key"><code>Resources</code></td><td>App icon and brand images.</td></tr>
       <tr><td class="key"><code>Tools/make-icon.swift</code></td><td>Draws the app icon again: <code>swift Tools/make-icon.swift</code></td></tr>
+      <tr><td class="key"><code>Tools/make-readme-images.swift</code></td><td>Takes the pictures of the README from the Overview page</td></tr>
       <tr><td class="key"><code>build.sh</code></td><td>Builds, packs and signs <code>NovartMac.app</code>.</td></tr>
     </tbody>
   </table></div>
@@ -93,8 +94,11 @@ B2I_PASTEBOARD=trial \
   <ol class="steps">
     <li>In <code>build.sh</code>, raise <code>CFBundleShortVersionString</code> and <code>CFBundleVersion</code>.</li>
     <li>Run <code>swift test</code>, then <code>./build.sh</code>.</li>
+    <li>Update the version at the bottom of these pages and of <code>README.md</code>, and anything in them that changed. The first part of the README repeats the <a href="index.html">Overview</a> page, so change both.</li>
+    <li>If the drawing of the Home tab or a sign changed, take the pictures of the README again:
+<pre><code>swiftc Tools/make-readme-images.swift -o .build/readme-images
+.build/readme-images</code></pre></li>
     <li>Commit the changes together with <code>NovartMac.app</code>. The app is kept in Git on purpose, so others can install without building, even though <code>.gitignore</code> lists <code>*.app/</code>. Add it with <code>git add -f NovartMac.app</code>: without <code>-f</code>, Git skips new files inside the app, and macOS then finds its signature broken.</li>
-    <li>Update the version at the bottom of these pages, and anything in them that changed.</li>
   </ol>
 
   <h3>Names that must not change</h3>
